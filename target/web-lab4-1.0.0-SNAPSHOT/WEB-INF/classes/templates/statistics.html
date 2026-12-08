@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика проверок</title>
+    <link rel="stylesheet" href="../../webapp/css/styles.css" th:href="@{/css/styles.css}">
+    <script src="../../webapp/js/statistics.js" th:src="@{/js/statistics.js}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <h1>Статистика проверок</h1>
+    <nav aria-label="Основная навигация">
+        <a href="./points.html" th:href="@{/points.html}">Проверка точек</a>
+        <a href="./statistics.html" th:href="@{/statistics.html}" aria-current="page">Статистика</a>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="statistics" aria-labelledby="statistics-title">
+        <h2 id="statistics-title">Общая статистика</h2>
+
+        <dl class="statistics-grid">
+            <div class="statistic-card">
+                <dt>Всего проверок</dt>
+                <dd id="total-count">—</dd>
+            </div>
+            <div class="statistic-card">
+                <dt>Попаданий</dt>
+                <dd id="hit-count">—</dd>
+            </div>
+            <div class="statistic-card">
+                <dt>Промахов</dt>
+                <dd id="miss-count">—</dd>
+            </div>
+            <div class="statistic-card">
+                <dt>Процент попаданий</dt>
+                <dd id="hit-percentage">—</dd>
+            </div>
+        </dl>
+
+        <button id="refresh-statistics" th:data-url="@{/api/statistics}" type="button">Обновить статистику</button>
+        <p id="statistics-message" role="status"></p>
+    </section>
+</main>
+</body>
+</html>

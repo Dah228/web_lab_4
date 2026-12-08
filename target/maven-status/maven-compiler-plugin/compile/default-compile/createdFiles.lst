@@ -1,0 +1,7 @@
+org/controller/PointController.class
+org/model/PointResult.class
+org/model/Point.class
+org/config/AppConfig.class
+org/controller/StatisticsController.class
+org/storage/PointStorage.class
+org/service/PointService.class

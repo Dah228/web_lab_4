@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проверка попадания точки</title>
+    <link rel="stylesheet" href="../../webapp/css/styles.css" th:href="@{/css/styles.css}">
+    <script src="../../webapp/js/points.js" th:src="@{/js/points.js(v=2)}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <h1>Проверка попадания точки</h1>
+    <p class="student-details">
+        Логинова Д.А.<br>
+        Группа Р3213<br>
+        Вариант 8008135
+    </p>
+    <nav aria-label="Основная навигация">
+        <a href="./points.html" th:href="@{/points.html}" aria-current="page">Проверка точек</a>
+        <a href="./statistics.html" th:href="@{/statistics.html}">Статистика</a>
+    </nav>
+</header>
+
+<main class="page-content">
+    <div class="point-workspace">
+        <section class="point-input" aria-labelledby="input-title">
+            <h2 id="input-title">Координаты точки</h2>
+
+            <form id="point-form" method="get" th:action="@{/api/points/check}" th:data-url="@{/api/points}">
+                <div class="form-field">
+                    <label for="x">X</label>
+                    <select id="x" name="x" required>
+                        <option value="" selected disabled>Выберите X</option>
+                        <option value="-5">-5</option>
+                        <option value="-4">-4</option>
+                        <option value="-3">-3</option>
+                        <option value="-2">-2</option>
+                        <option value="-1">-1</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="y">Y</label>
+                    <input id="y" name="y" type="text" inputmode="decimal" placeholder="(-5; 5)" required>
+                </div>
+
+                <fieldset class="radius-field">
+                    <legend>R</legend>
+                    <label><input type="checkbox" name="r" value="1"> 1</label>
+                    <label><input type="checkbox" name="r" value="2"> 2</label>
+                    <label><input type="checkbox" name="r" value="3" checked> 3</label>
+                    <label><input type="checkbox" name="r" value="4"> 4</label>
+                    <label><input type="checkbox" name="r" value="5"> 5</label>
+                </fieldset>
+
+                <button type="submit">Проверить точку</button>
+                <p id="form-message" role="status" class="form-message"></p>
+            </form>
+        </section>
+
+        <section class="graph" aria-labelledby="graph-title">
+            <h2 id="graph-title">Область попадания</h2>
+            <canvas id="area-canvas" width="400" height="400">
+                Графическое представление области попадания.
+            </canvas>
+        </section>
+    </div>
+
+    <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">История проверок</h2>
+        <div class="results-table-wrapper">
+            <table id="results-table">
+                <thead>
+                <tr>
+                    <th scope="col">X</th>
+                    <th scope="col">Y</th>
+                    <th scope="col">R</th>
+                    <th scope="col">Результат</th>
+                    <th scope="col">Время проверки</th>
+                </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+            </table>
+        </div>
+        <p id="empty-results">Пока нет результатов.</p>
+    </section>
+</main>
+</body>
+</html>
